@@ -16,25 +16,30 @@ const WinProbabilityChart = ({ data }) => {
 
   // SAFE CHECK
   if (!Array.isArray(data)) {
-
     return (
-
       <div className="h-[400px] flex items-center justify-center text-slate-400">
-
         Invalid chart data
-
       </div>
-
     );
-
   }
 
+  // REMOVE DUPLICATE OVERS
+  const uniqueData = data.filter(
+    (item, index, self) =>
+      index === self.findIndex(
+        (t) => t.over === item.over
+      )
+  );
+
+  // SORT OVERS PROPERLY
+  const cleanedData = uniqueData.sort(
+    (a, b) => parseFloat(a.over) - parseFloat(b.over)
+  );
+
   return (
-
     <ResponsiveContainer width="100%" height={400}>
-
-      <LineChart data={data}>
-
+      <LineChart data={cleanedData}>
+        
         <CartesianGrid
           stroke="#1e293b"
           strokeDasharray="3 3"
@@ -61,11 +66,8 @@ const WinProbabilityChart = ({ data }) => {
         />
 
       </LineChart>
-
     </ResponsiveContainer>
-
   );
-
 };
 
 export default WinProbabilityChart;
